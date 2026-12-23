@@ -53,5 +53,6 @@
     "workbench.activityBar.compact": true,
     "workbench.activityBar.location": "top",
     "scm.repositories.selectionMode": "single",
-    "chat.titleBar.openInAgentsWindow.enabled": false
+    "chat.titleBar.openInAgentsWindow.enabled": false,
+    "chat.tips.enabled": false
 }

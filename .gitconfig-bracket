@@ -1,4 +1,4 @@
-# Identità usata per TUTTO ciò che sta sotto ~/Developer/bracket/
+# Identità usata per TUTTO ciò che sta sotto ~/Developer/active/bracket/
 # (sito dello studio, repo ops, i 4 siti dei locali, white-repo).
 #
 # Perché: i deploy su Vercel controllano l'autore dell'ultimo commit contro i
@@ -8,7 +8,7 @@
 # Regola generale in docs/strategy/account-ownership.md: chi opera usa la mail
 # di servizio dello studio, mai quella personale.
 #
-# Incluso da ~/.gitconfig tramite [includeIf "gitdir:~/Developer/bracket/"].
+# Incluso da ~/.gitconfig tramite [includeIf "gitdir:~/Developer/active/bracket/"].
 
 [user]
 	name = Bracket Studio

@@ -16,10 +16,16 @@ source ~/powerlevel10k/powerlevel10k.zsh-theme
 # placr: DB e cartella progetto fissi indipendentemente da dove lanci il comando globale
 export PLACR_DB="/Users/tobi/Developer/active/bracket/tools/placr/data/placr.db"
 export PLACR_HOME="/Users/tobi/Developer/active/bracket/tools/placr"
-export PATH="/opt/homebrew/opt/node@24/bin:$PATH"
+# Node: unica fonte fnm (default 24). Cambio versione a mano: fnm use <versione>
+typeset -U path PATH
+export PATH="$HOME/.local/share/fnm/aliases/default/bin:$PATH"
+eval "$(fnm env --shell zsh)"
 
 # Segreti/override locali (non tracciati nel repo dotfiles)
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# Wrangler setup
+export WRANGLER_HIDE_BANNER=true
 
 # Added by Antigravity
 export PATH="/Users/tobi/.antigravity/antigravity/bin:$PATH"
@@ -65,3 +71,29 @@ claude() {
 alias claude-work='CLAUDE_ACCOUNT=work claude'
 alias claude-personal='CLAUDE_ACCOUNT=personal claude'
 alias claude-help='cat ~/.claude-accounts.md'
+source $HOME/.local/bin/env
+
+# Vercel CLI: account scelto in base alla cartella
+#   ~/Developer/active/bracket/*  -> account bracket
+#   ~/Developer/materia/*         -> account materia
+#   altrove                       -> account personale (config di default)
+vercel() {
+  local cfg
+  case "$PWD/" in
+    "$HOME/Developer/active/bracket/"*) cfg="$HOME/.vercel-accounts/bracket" ;;
+    "$HOME/Developer/materia/"*)        cfg="$HOME/.vercel-accounts/materia" ;;
+  esac
+  if [[ -n $cfg ]]; then
+    mkdir -p "$cfg"
+    command vercel --global-config "$cfg" "$@"
+  else
+    command vercel "$@"
+  fi
+}
+
+# Strumenti da terminale: Ctrl-R / Ctrl-T (fzf), z <cartella> (zoxide), .envrc per progetto (direnv)
+if [[ -o interactive && -t 0 ]]; then
+  (( $+commands[fzf] ))    && source <(fzf --zsh)
+  (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
+  (( $+commands[direnv] )) && eval "$(direnv hook zsh)"
+fi

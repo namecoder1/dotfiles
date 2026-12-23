@@ -2,7 +2,7 @@
   "permissions": {
     "defaultMode": "auto"
   },
-  "model": "sonnet",
+  "model": "opus",
   "skillOverrides": {
     "find-skills": "off",
     "find-your-level": "off",
@@ -26,7 +26,8 @@
     "redact@claude-code-redact": true,
     "vercel@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
-    "security-guidance@claude-plugins-official": true
+    "security-guidance@claude-plugins-official": true,
+    "swift-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "claude-code-redact": {
@@ -54,20 +55,24 @@
       "effortLevel": "high"
     },
     "claude-sonnet-5-5": {
-      "autoCompactWindow": 600000
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": "auto"
     }
   },
   "awaySummaryEnabled": false,
   "pluginConfigs": {
     "redact@claude-code-redact": {
       "options": {
-        "pii": true,
+        "pii": false,
         "quiet": false
       }
     }
   },
   "tui": "fullscreen",
   "theme": "dark",
+  "autoContinueAtUsageLimit": true,
   "remoteControlAtStartup": false,
   "agentPushNotifEnabled": true,
   "autoMode": {

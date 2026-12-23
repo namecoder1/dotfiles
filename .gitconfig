@@ -1,15 +1,15 @@
-[user]
-	name = tobi
-	email = bartolomei.private@gmail.com
+# Identità personale: in un file locale, fuori dal repo dotfiles pubblico.
+[include]
+	path = ~/.gitconfig.local
 [filter "lfs"]
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
 	clean = git-lfs clean -- %f
 
-# Tutto ciò che sta sotto ~/Developer/bracket/ è lavoro di Bracket Studio e va
+# Tutto ciò che sta sotto ~/Developer/active/bracket/ è lavoro di Bracket Studio e va
 # firmato con l'identità dello studio (la barra finale include i repo annidati).
-[includeIf "gitdir:~/Developer/bracket/"]
+[includeIf "gitdir:~/Developer/active/bracket/"]
 	path = ~/.gitconfig-bracket
 
 # Repo di Materia Studios (org Materia-Studios) clonati nell'hub: identità dello studio.

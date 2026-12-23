@@ -61,6 +61,7 @@ Aggiornare il Brewfile: `brew bundle dump --force --no-describe --file=~/Brewfil
 | File | Motivo |
 |---|---|
 | `.zshrc.local` | Segreti/variabili locali (caricato da `.zshrc`) |
+| `.gitconfig.local` | Nome ed email personali (`[user]`), incluso da `.gitconfig`: va ricreato su una macchina nuova |
 | `.wakatime.cfg` | API key |
 | `.config/stripe/` | Chiavi Stripe |
 | `.config/sanity/config.json` | Auth token Sanity |

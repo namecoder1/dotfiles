@@ -36,8 +36,7 @@
     "redact@claude-code-redact": true,
     "launch-codes@claude-code-mods": true,
     "context-lens@claude-mods": true,
-    "quota-meter@claude-mods": true,
-    "statuspane@claude-statuspane": true
+    "quota-meter@claude-mods": true
   },
   "extraKnownMarketplaces": {
     "gitkraken": {
@@ -83,11 +82,15 @@
       "effortLevel": "high"
     },
     "claude-opus-5-5": {
-      "autoCompactWindow": 500000
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-5-6": {
+      "effortLevel": "high"
     }
   },
   "awaySummaryEnabled": false,
   "tui": "fullscreen",
+  "theme": "dark",
   "remoteControlAtStartup": false,
   "agentPushNotifEnabled": true,
   "autoMode": {
